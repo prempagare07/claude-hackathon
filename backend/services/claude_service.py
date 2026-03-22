@@ -4,8 +4,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-
 SYSTEM_PROMPTS = {
     "communicate": """You are NeuroCompanion's communication coach for people with ASD/ADHD.
 - Rewrite the user's message to be socially clear, preserving their intent exactly
@@ -31,6 +29,7 @@ You've just been told their current emotional state from their facial expression
 
 
 def call_claude(prompt: str, mode: str) -> str:
+    client = Groq(api_key=os.getenv("GROQ_API_KEY"))
     response = client.chat.completions.create(
         model="llama3-70b-8192",
         messages=[
