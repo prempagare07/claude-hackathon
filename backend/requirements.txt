@@ -1,6 +1,6 @@
 fastapi
 uvicorn[standard]
-anthropic
+groq
 deepface
 tf-keras
 opencv-python-headless

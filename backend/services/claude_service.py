@@ -1,10 +1,10 @@
 import os
-import anthropic
+from groq import Groq
 from dotenv import load_dotenv
 
 load_dotenv()
 
-client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 SYSTEM_PROMPTS = {
     "communicate": """You are NeuroCompanion's communication coach for people with ASD/ADHD.
@@ -31,10 +31,13 @@ You've just been told their current emotional state from their facial expression
 
 
 def call_claude(prompt: str, mode: str) -> str:
-    response = client.messages.create(
-        model="claude-sonnet-4-6",
+    response = client.chat.completions.create(
+        model="llama3-70b-8192",
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPTS[mode]},
+            {"role": "user", "content": prompt},
+        ],
         max_tokens=500,
-        system=SYSTEM_PROMPTS[mode],
-        messages=[{"role": "user", "content": prompt}],
+        temperature=0.7,
     )
-    return response.content[0].text
+    return response.choices[0].message.content
