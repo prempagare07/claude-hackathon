@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+anthropic
+deepface
+tf-keras
+opencv-python-headless
+python-multipart
+python-dotenv
